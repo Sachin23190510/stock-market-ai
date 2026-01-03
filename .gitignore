@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Models
+models/*.joblib
+models/*.pkl
+
+# Data
+data/raw/
+data/interim/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log

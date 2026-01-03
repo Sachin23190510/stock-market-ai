@@ -1,0 +1,40 @@
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, confusion_matrix
+
+DATA_PATH = "data/processed/AAPL_model_data.csv"
+
+FEATURES = [
+    "return_1d",
+    "return_5d",
+    "return_10d",
+    "volatility_5d",
+    "volatility_10d",
+    "volume_change"
+]
+
+def train_baseline_model(df):
+    X = df[FEATURES]
+    y = df["target"]
+
+    split_index = int(len(df) * 0.8)
+
+    X_train, X_test = X.iloc[:split_index], X.iloc[split_index:]
+    y_train, y_test = y.iloc[:split_index], y.iloc[split_index:]
+
+    model = LogisticRegression(max_iter=1000)
+    model.fit(X_train, y_train)
+
+    y_pred = model.predict(X_test)
+
+    print("Confusion Matrix:")
+    print(confusion_matrix(y_test, y_pred))
+    print("\nClassification Report:")
+    print(classification_report(y_test, y_pred))
+
+    return model
+
+
+if __name__ == "__main__":
+    df = pd.read_csv(DATA_PATH, parse_dates=["Date"])
+    train_baseline_model(df)
